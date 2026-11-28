@@ -153,3 +153,9 @@ ngreenSched=4 ngreenV142=3 ngreenblmax=17777 gfxrst=1 ngreenpm=22 -ngreengva
 ## 十一、更新记录
 
 - **2026-11-29 内置扬声器（Cirrus CS35L41）外放修复**：根因是内建输出默认 44100Hz、功放只收 48000Hz（`UNSUPPORTED_STREAM_FORMAT`）。脚本把内建输出锁到 48000Hz/24bit，并用 LaunchAgent `com.dsh.audio48k` 持久化（RunAtLoad + 每 20s）。详见 `修复成果-20261129-音频外放/`。
+
+
+## 触控板修复（Movesxml VoodooI2C 3.1.1，2026-11-29）
+- 现象：TPD0 未注册、APIC IRQ59；根因 `_CRS` 早退 SBFI、无 GPIO 分支。
+- 方案：Movesxml VoodooI2C 3.1.1 整套替换（读 SBFB/SBFG 轮询）。
+- 资料目录：`修复成果-20261129-触控板/`；kext 见 Release `VoodooI2C-3.1.1-RELEASE.zip`。
