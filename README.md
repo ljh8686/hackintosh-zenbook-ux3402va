@@ -147,3 +147,9 @@ ngreenSched=4 ngreenV142=3 ngreenblmax=17777 gfxrst=1 ngreenpm=22 -ngreengva
 - Intel 无线/蓝牙 — `OpenIntelWireless/IntelBluetoothFirmware`（[兼容表](https://openintelwireless.github.io/IntelBluetoothFirmware/Compat.html) / [FAQ](https://openintelwireless.github.io/IntelBluetoothFirmware/FAQ.html)）
 - VoodooI2C — `VoodooI2C/VoodooI2C`
 - MHelper（macOS 版 G-Helper / ASUS WMI）— `franciumos/MHelper`
+
+---
+
+## 十一、更新记录
+
+- **2026-11-29 内置扬声器（Cirrus CS35L41）外放修复**：根因是内建输出默认 44100Hz、功放只收 48000Hz（`UNSUPPORTED_STREAM_FORMAT`）。脚本把内建输出锁到 48000Hz/24bit，并用 LaunchAgent `com.dsh.audio48k` 持久化（RunAtLoad + 每 20s）。详见 `修复成果-20261129-音频外放/`。
