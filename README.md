@@ -159,3 +159,9 @@ ngreenSched=4 ngreenV142=3 ngreenblmax=17777 gfxrst=1 ngreenpm=22 -ngreengva
 - 现象：TPD0 未注册、APIC IRQ59；根因 `_CRS` 早退 SBFI、无 GPIO 分支。
 - 方案：Movesxml VoodooI2C 3.1.1 整套替换（读 SBFB/SBFG 轮询）。
 - 资料目录：`修复成果-20261129-触控板/`；kext 见 Release `VoodooI2C-3.1.1-RELEASE.zip`。
+
+
+## 更新记录（2026-11-29）
+- 新增 `修复成果-20261129-三大硬件/`：内置外放(CS35L41)48kHz、内置麦克风(LatSOF, 8086:51CA)、触控板(I2C-HID, ACPI _CRS 修复)。
+- 触控板关键坑：三指拖移 与 三指手势互斥；驱动仅开机读一次手势配置。
+- Release `fixes-20261129-hw3` 附全部文件打包 zip。
